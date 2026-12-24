@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { saveAttempt } from '../storage/db.js'
 
 function speak(text) {
   if (!window.speechSynthesis) return
@@ -15,6 +16,14 @@ export default function QuizRunner({ activity, onExit }) {
   const [picked, setPicked] = useState(null)
   const [stars, setStars] = useState(0)
   const question = questions[index]
+  const [saveStatus, setSaveStatus] = useState('Saving...')
+
+  useEffect(() => {
+    if (question) return
+    saveAttempt({ activity: activity.title, stars, total: questions.length, date: new Date().toISOString() })
+      .then(() => setSaveStatus('Score saved'))
+      .catch(() => setSaveStatus('Score not saved. Tell your teacher.'))
+  }, [question])
 
   useEffect(() => { if (question) speak(question.prompt) }, [question])
 
@@ -37,6 +46,7 @@ export default function QuizRunner({ activity, onExit }) {
         <h1>Great job!</h1>
         <p className="stars">{'⭐'.repeat(stars)}</p>
         <p>{stars * 10} points</p>
+        <p>{saveStatus}</p>
         <button className="big" onClick={onExit}>Home</button>
       </main>
     )
