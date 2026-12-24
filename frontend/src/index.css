@@ -7,3 +7,12 @@ button { font: inherit; border-radius: 1.5rem; border: 3px solid #14213d; cursor
 .choice { height: 28vh; min-height: 8rem; }
 .right { outline: 10px solid #14213d; outline-offset: -20px; }
 .stars { font-size: 3rem; }
+
+/* Sunny playroom theme */
+body { background: #e3f4f1; font-family: ui-rounded, 'Comic Sans MS', 'Trebuchet MS', sans-serif; }
+h1 { margin: 0.5rem 0; }
+.tile { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 100%; padding: 1.25rem; margin: 1rem 0; background: #fff; color: #14213d; font-size: 2rem; box-shadow: 0 8px 0 #14213d; }
+.tile span { font-size: 3rem; }
+.choice, .small { box-shadow: 0 6px 0 #14213d; }
+button:active { transform: translateY(4px); box-shadow: 0 2px 0 #14213d; }
+.big { background: #0b6e69; }
