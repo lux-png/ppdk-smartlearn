@@ -16,3 +16,6 @@ h1 { margin: 0.5rem 0; }
 .choice, .small { box-shadow: 0 6px 0 #14213d; }
 button:active { transform: translateY(4px); box-shadow: 0 2px 0 #14213d; }
 .big { background: #0b6e69; }
+input:not([type]), input[type='password'] { font: inherit; padding: 0.5rem; margin: 0.5rem; max-width: 80%; }
+input[type='checkbox'] { width: 1.5rem; height: 1.5rem; }
+section { background: #fff; border: 3px solid #14213d; border-radius: 1rem; padding: 0.5rem 1rem; margin: 1rem 0; font-size: 1.2rem; }

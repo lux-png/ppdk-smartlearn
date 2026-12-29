@@ -21,7 +21,7 @@ function beep(correct) {
 
 const shuffle = (list) => [...list].sort(() => Math.random() - 0.5)
 
-export default function QuizRunner({ activity, onExit }) {
+export default function QuizRunner({ activity, student, onExit }) {
   const [questions] = useState(() =>
     shuffle(activity.questions).map((q) => ({ ...q, options: shuffle(q.options) })))
   const [index, setIndex] = useState(0)
@@ -33,7 +33,7 @@ export default function QuizRunner({ activity, onExit }) {
 
   useEffect(() => {
     if (question) return
-    saveAttempt({ activity: activity.title, stars, total: questions.length, slowest: Math.max(...times.current), date: new Date().toISOString() })
+    saveAttempt({ studentId: student.id, activity: activity.title, stars, total: questions.length, slowest: Math.max(...times.current), date: new Date().toISOString() })
       .then(() => setSaveStatus('Score saved'))
       .catch(() => setSaveStatus('Score not saved. Tell your teacher.'))
   }, [question])
