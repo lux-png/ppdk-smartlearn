@@ -11,7 +11,7 @@ export default function Results({ onExit }) {
       <h1>Results</h1>
       {attempts.length === 0 && <p>No quizzes finished yet.</p>}
       {[...attempts].reverse().map((a) => (
-        <p key={a.date}>{a.activity}: {a.stars}/{a.total} stars, {new Date(a.date).toLocaleString()}</p>
+        <p key={a.date}>{a.activity}: {a.stars}/{a.total} stars, {new Date(a.date).toLocaleString()}{a.slowest !== undefined && `, slowest response ${a.slowest} ms`}</p>
       ))}
       <button className="big" onClick={onExit}>Home</button>
     </main>
